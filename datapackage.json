@@ -1,0 +1,158 @@
+{
+  "name": "uk-public-sector-debt",
+  "title": "UK Public Sector Net Debt and Borrowing, Monthly",
+  "description": "UK public sector net debt was 95.8% of GDP in October 2026, £3.06 trillion, close to its pandemic peak of 97.8% in September 2020 and up from 36% before the financial crisis. Net debt as a share of GDP and in pounds, and monthly net borrowing, from the Office for National Statistics' public sector finances, monthly since the 1990s and quarterly debt since 1975. Updated monthly.",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, Public sector finances (PUSF): HF6X, HF6W, J5II",
+      "path": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "UK public sector net debt and net borrowing, monthly",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month: debt at the end of the month, borrowing during it."
+          },
+          {
+            "name": "net_debt_pct_gdp",
+            "type": "number",
+            "description": "Public sector net debt excluding public sector banks, per cent of GDP (ONS series HF6X; from March 1993)."
+          },
+          {
+            "name": "net_debt_gbp_bn",
+            "type": "number",
+            "description": "Public sector net debt excluding public sector banks, £ billion (HF6W; end-March only until 1993, then monthly)."
+          },
+          {
+            "name": "net_borrowing_gbp_m",
+            "type": "number",
+            "description": "Public sector net borrowing excluding public sector banks in the month, £ million (J5II, sign turned so that borrowing is positive; from January 1993)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "quarterly-debt",
+      "path": "data/quarterly-debt.csv",
+      "title": "UK public sector net debt as a share of GDP, quarterly since 1975",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter, as YYYY-Qn (debt at the end of the quarter)."
+          },
+          {
+            "name": "net_debt_pct_gdp",
+            "type": "number",
+            "description": "Public sector net debt excluding public sector banks, per cent of GDP (HF6X)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "debt",
+      "title": "UK public debt is close to 100% of GDP, up from about a third before the financial crisis",
+      "description": "UK public sector net debt excluding public sector banks, per cent of GDP, end of each quarter, 1975-2026 (ONS public sector finances).",
+      "resources": [
+        "quarterly-debt"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(substring(datum.quarter,0,4)) + (toNumber(substring(datum.quarter,6,7)) - 1) / 4",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.net_debt_pct_gdp)",
+            "as": "pct"
+          }
+        ],
+        "mark": {
+          "type": "area",
+          "line": {
+            "color": "#111827"
+          },
+          "color": "#d1d5db"
+        },
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1975,
+                2027
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            },
+            "axis": {
+              "title": "Net debt (% of GDP)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "quarter",
+              "title": "Quarter"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "% of GDP"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
