@@ -115,7 +115,8 @@
             "field": "t",
             "type": "quantitative",
             "scale": {
-              "domainMin": 1975
+              "domainMin": 1975,
+              "nice": false
             },
             "axis": {
               "title": null,
