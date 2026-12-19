@@ -1,7 +1,7 @@
 {
   "name": "uk-public-sector-debt",
   "title": "UK Public Sector Net Debt and Borrowing, Monthly",
-  "description": "UK public sector net debt was 95.8% of GDP in October 2026, £3.06 trillion, close to its pandemic peak of 97.8% in September 2020 and up from 36% before the financial crisis. Net debt as a share of GDP and in pounds, and monthly net borrowing, from the Office for National Statistics' public sector finances, monthly since the 1990s and quarterly debt since 1975. Updated monthly.",
+  "description": "UK public sector net debt was 95.8% of GDP in October 2026 (£3.06 trillion), close to its pandemic peak of 97.8% in September 2020 and up from 36% before the financial crisis. Net debt as a share of GDP and in pounds, and monthly net borrowing, from the Office for National Statistics' public sector finances, monthly since the 1990s, with debt yearly from 1975. Updated monthly.",
   "licenses": [
     {
       "name": "OGL-UK-3.0",
@@ -59,7 +59,7 @@
     {
       "name": "quarterly-debt",
       "path": "data/quarterly-debt.csv",
-      "title": "UK public sector net debt as a share of GDP, quarterly since 1975",
+      "title": "UK public sector net debt as a share of GDP, quarterly since 1993 and end-March from 1975",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
@@ -85,7 +85,7 @@
     {
       "name": "debt",
       "title": "UK public debt is close to 100% of GDP, up from about a third before the financial crisis",
-      "description": "UK public sector net debt excluding public sector banks, per cent of GDP, end of each quarter, 1975-2026 (ONS public sector finances).",
+      "description": "UK public sector net debt excluding public sector banks, per cent of GDP, end of March each year from 1975 and each quarter from 1993 (ONS public sector finances).",
       "resources": [
         "quarterly-debt"
       ],
