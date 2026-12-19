@@ -115,10 +115,7 @@
             "field": "t",
             "type": "quantitative",
             "scale": {
-              "domain": [
-                1975,
-                2027
-              ]
+              "domainMin": 1975
             },
             "axis": {
               "title": null,
@@ -130,10 +127,7 @@
             "field": "pct",
             "type": "quantitative",
             "scale": {
-              "domain": [
-                0,
-                100
-              ]
+              "domainMin": 0
             },
             "axis": {
               "title": "Net debt (% of GDP)"
